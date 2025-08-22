@@ -1,0 +1,30 @@
+# need docker compose with mysqlservice and itcchat image running in 9191 port
+# with environament variable MYSQL_URL , itchat depends on mysql service
+version: '3.8'
+services:
+  mysqlservice:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: itcchat
+    ports:
+      - "3306:3306"
+
+  itcchat:
+    image: itcchat:latest
+    environment:
+      MYSQL_URL: jdbc:mysql://mysqlservice:3307/itcchat?createDatabaseIfNotExist=true&user=root&password=rootpassword
+    ports:
+      - "9191:9191"
+    depends_on:
+      - mysqlservice
+    restart: on-failure
+
+
+# MYSQL URL should have format
+# jdbc:mysql://localhost:3306/itcchatdb?createDatabaseIfNotExist=true&user=root&password=password
+
+# how to run this docker compose in windows command prompt
+# docker-compose -f Itcchat/docker-compose.yml up -d
+
+

@@ -1,0 +1,20 @@
+# need dockerfile for itcchat am using open jdk17
+FROM openjdk:17-jdk-slim
+# Set the working directory
+WORKDIR /app/itcchat
+# Copy the JAR file itcchat.jar into the container
+COPY target/itcchat.jar /app/itcchat/itcchat.jar
+# Expose the port that the application will run on
+
+EXPOSE 9191
+# Set the command to run the application
+CMD ["java", "-jar", "itcchat.jar"]
+
+# how to build this image in command prompt
+
+# docker build -t itcchat .
+# how to run this image in command prompt
+
+
+# docker run -p 9191:9191 itcchat
+
